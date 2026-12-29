@@ -7,6 +7,7 @@ import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.res.painterResource
 
 private const val PRASAR_BHARATI_LIVE = "https://prasarbharati.gov.in/en/live-tv/"
 private const val WAVES_HOME = "https://www.wavespb.com/"
@@ -96,12 +98,16 @@ private fun MitraTvApp() {
                 Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 18.dp)) {
                     Spacer(Modifier.height(18.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_mitra_tv),
+                            contentDescription = "MITRA TV logo",
+                            modifier = Modifier.size(58.dp)
+                        )
+                        Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("MITRA", color = Color(0xFFB8D5FF), fontSize = 12.sp, letterSpacing = 5.sp)
-                            Text("TV", color = Color.White, fontSize = 38.sp, fontWeight = FontWeight.ExtraBold)
-                            Text("Your free official-channel guide", color = Color(0xFFB8C9DD), fontSize = 13.sp)
+                            Text("MITRA TV", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+                            Text("Live TV • Official channels", color = Color(0xFFB8C9DD), fontSize = 12.sp)
                         }
-                        Icon(Icons.Default.LiveTv, null, tint = Color(0xFFB8D5FF), modifier = Modifier.size(42.dp))
                     }
                     Spacer(Modifier.height(14.dp))
                     OutlinedTextField(
